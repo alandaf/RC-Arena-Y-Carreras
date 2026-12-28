@@ -17,7 +17,6 @@ import {
   Phone,
   Ruler,
   School,
-  Ship,
   Truck,
   Video,
 } from 'lucide-react';
@@ -119,19 +118,6 @@ function CardVideo({ src, poster, width, height, alt }) {
   );
 }
 
-// Aviso de envío en tránsito, pegado arriba de la imagen; actualizar o quitar cuando llegue el equipo.
-function EnvioBurbuja() {
-  return (
-    <p className="flex items-center gap-2 bg-ink px-3 py-2 text-xs leading-snug text-white">
-      <Ship size={16} className="shrink-0 text-primary" aria-hidden="true" />
-      <span>
-        <strong>En viaje desde Japón.</strong>{' '}
-        <span className="text-white/80">Llega a Chile en la primera quincena de diciembre (estimado)</span>
-      </span>
-    </p>
-  );
-}
-
 const ACTIVITIES = [
   {
     icon: HardHat,
@@ -196,10 +182,9 @@ const ACTIVITIES = [
   {
     icon: Video,
     title: 'Pista FPV',
-    status: 'later',
+    status: 'available',
     space: '5,8 × 2,8 m',
-    text: 'Autos RC con cámara a bordo (de unos 18 cm) para manejar en primera persona. Contará con 2 estaciones con pantalla y volante.',
-    enViaje: true,
+    text: 'Autos RC con cámara a bordo (de unos 18 cm) para manejar en primera persona. Con 2 estaciones con pantalla y volante.',
     image: {
       src: '/fotos/fpv-sistema-completo.webp',
       zoom: true,
@@ -212,10 +197,9 @@ const ACTIVITIES = [
   {
     icon: Glasses,
     title: 'Realidad virtual (VR)',
-    status: 'later',
-    enViaje: true,
+    status: 'available',
     space: '5,8 × 2,8 m (la misma pista del FPV)',
-    text: 'Manejo de los autos RC en primera persona con lentes VR y control remoto, en la misma pista que el FPV. Contará con 2 estaciones.',
+    text: 'Manejo de los autos RC en primera persona con lentes VR y control remoto, en la misma pista que el FPV. Con 2 estaciones.',
     image: {
       src: '/fotos/vr-fpv.webp',
       width: 1200,
@@ -325,19 +309,18 @@ export default function Home() {
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-extrabold sm:text-4xl">Qué llevamos a tu evento</h2>
             <p className="mt-3 text-ink/80">
-              Estas son las actividades con las que contamos y las que se están sumando.
+              Estas son las actividades que podemos llevar a tu evento.
             </p>
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {ACTIVITIES.map(({ icon: Icon, title, text, status, image, space, enViaje }) => (
+            {ACTIVITIES.map(({ icon: Icon, title, text, status, image, space }) => (
               <article
                 key={title}
                 className="rounded-2xl border border-ink/10 bg-white p-6 shadow-sm transition-transform hover:-translate-y-1"
               >
                 {image && (
                   <div className="relative mb-5 overflow-hidden rounded-xl">
-                    {enViaje && <EnvioBurbuja />}
                     {image.video ? (
                       <CardVideo
                         src={image.video}
@@ -404,7 +387,7 @@ export default function Home() {
       <section id="experiencia-fpv-vr" className="scroll-mt-20 bg-cream py-16 text-ink sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           <div>
-            <span className="inline-flex rounded-full bg-ink/10 px-3 py-1 text-xs font-bold">Próximamente</span>
+            <span className="inline-flex rounded-full bg-primary px-3 py-1 text-xs font-bold">Disponible</span>
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">Maneja un auto RC como si fueras el piloto</h2>
             <p className="mt-4 text-lg text-ink/80">
               Dos estaciones con pantalla y volante, y dos con lentes VR y control remoto, todas en la
@@ -419,7 +402,6 @@ export default function Home() {
           </div>
 
           <div className="relative overflow-hidden rounded-3xl border-4 border-ink shadow-2xl">
-            <EnvioBurbuja />
             <img
               src="/fotos/fpv-vr-experiencia.webp"
               width={1200}

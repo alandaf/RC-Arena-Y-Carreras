@@ -23,8 +23,8 @@ const INTERESTS = [
   { label: 'Carreras 1:76', disabled: false },
   { label: 'FPV con autos pequeños 1:64', disabled: false },
   { label: 'Fútbol con autos 1:64', disabled: false },
-  { label: 'Pista FPV (1:24)', disabled: true, tag: 'Próximamente' },
-  { label: 'Realidad virtual (VR)', disabled: true, tag: 'Próximamente' },
+  { label: 'Pista FPV (1:24)', disabled: false },
+  { label: 'Realidad virtual (VR)', disabled: false },
 ];
 
 const schema = z.object({
